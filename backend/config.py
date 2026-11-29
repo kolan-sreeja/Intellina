@@ -32,4 +32,14 @@ CHROMA_PATH = _path(os.getenv("CHROMA_DB_PATH", "./storage/chroma_db"))
 MIN_RELEVANCE = float(os.getenv("MIN_RELEVANCE", "0.40"))
 TOPIC_MATCH_THRESHOLD = float(os.getenv("TOPIC_MATCH_THRESHOLD", "0.55"))
 MAX_UPLOAD_MB = 25
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
+
+if "https://intellina-three.vercel.app" not in ALLOWED_ORIGINS:
+    ALLOWED_ORIGINS.append("https://intellina-three.vercel.app")
