@@ -67,7 +67,7 @@ def embed_texts(texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> list[list
 
     out = []
     for i in range(0, len(texts), 5):
-        batch = texts[i:i + 50]
+        batch = texts[i:i + 5]
         vectors = list(_embedder.embed(batch))
 
         for emb in vectors:
