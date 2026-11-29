@@ -29,8 +29,11 @@ async def lifespan(_):
     seed_demo()
     yield
 
-
-app = FastAPI(title="Intellina API", version="1.0.0")
+app = FastAPI(
+    title="Intellina API",
+    version="1.0.0",
+    lifespan=lifespan
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.ALLOWED_ORIGINS,
