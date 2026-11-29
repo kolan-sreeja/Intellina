@@ -1,6 +1,7 @@
 import hashlib, re
 import numpy as np
 import pytest
+import config
 from fastapi.testclient import TestClient
 
 import rag_engine, diagnostic, revision_planner, ingestion, quiz_generator
@@ -100,9 +101,17 @@ def test_login_and_protected_routes(client, auth_headers):
     assert client.get("/api/auth/me", headers=auth_headers).status_code == 401  # token revoked
 
 
-def test_missing_api_key_gives_clear_error(client, auth_headers):
-    r = client.post("/api/tutor/chat", json={"message": "hello there"}, headers=auth_headers)
-    assert r.status_code == 503 and "GEMINI_API_KEY" in r.json()["detail"]
+def test_missing_api_key_gives_clear_error(client, auth_headers, monkeypatch):
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "")
+
+    r = client.post(
+        "/api/tutor/chat",
+        json={"message": "hello there"},
+        headers=auth_headers
+    )
+
+    assert r.status_code == 503
+    assert "GEMINI_API_KEY" in r.json()["detail"]
 
 
 def test_upload_validation(client, auth_headers):

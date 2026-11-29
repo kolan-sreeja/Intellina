@@ -50,6 +50,7 @@ def get_client():
 
 
 _embedder = None
+
 _embed_lock = threading.Lock()
 
 
@@ -65,12 +66,12 @@ def embed_texts(texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> list[list
                 )
 
     out = []
-    for i in range(0, len(texts), 50):
+    for i in range(0, len(texts), 5):
         batch = texts[i:i + 50]
         vectors = list(_embedder.embed(batch))
 
         for emb in vectors:
-            v = np.array(emb, dtype=float)
+            v = np.asarray(emb, dtype=np.float32)
             n = np.linalg.norm(v)
             out.append((v / n if n else v).tolist())
 
